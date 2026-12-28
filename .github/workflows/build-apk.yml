@@ -24,6 +24,10 @@ jobs:
           BRANCH: ${{ github.ref_name }}
           RUN_NUMBER: ${{ github.run_number }}
           EVENT: ${{ github.event_name }}
+          OLD_KEYSTORE_B64: ${{ secrets.OLD_KEYSTORE_B64 }}
+          OLD_KS_PASSWORD: ${{ secrets.OLD_KS_PASSWORD }}
+          NEW_KEYSTORE_B64: ${{ secrets.NEW_KEYSTORE_B64 }}
+          NEW_KS_PASSWORD: ${{ secrets.NEW_KS_PASSWORD }}
         run: |
           mkdir -p _p
           if [ -f study-iq-project.zip ]; then unzip -o -q study-iq-project.zip -d _p; fi
@@ -35,4 +39,5 @@ jobs:
           tag_name: apk-${{ github.run_number }}
           name: Study IQ Ayurveda APK v${{ github.run_number }}
           files: out/Study-IQ-Ayurveda.apk
-          make_latest: true
+          prerelease: true
+          make_latest: false
