@@ -26,9 +26,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /{collection}/{docId} {
       // Sabhi devices/students bina login ke read kar sakte hain
-      allow read: if collection in ['questions', 'library_nodes', 'notes_shlokas'];
+      allow read: if collection == 'sync_docs';
       // Add / Edit / Move / Delete sirf Admin email se allow
-      allow write: if collection in ['questions', 'library_nodes', 'notes_shlokas']
+      allow write: if collection == 'sync_docs'
                    && request.auth != null
                    && request.auth.token.email == 'YOUR_ADMIN_EMAIL@gmail.com';
     }
@@ -47,5 +47,5 @@ service cloud.firestore {
 
 ## Step 6: App mein connect karo (2 tareeke)
 - **Tareeka A (Direct in-app):** Nayi APK install karo → **Admin & Backup → Auto Cloud Sync → ⚙️ Firebase Setup** → snippet/JSON paste karke **Save Config** dabao → apna Admin email/password se **Sign In** karo.
-  - Purane 66 naye + 84 edited MCQs ek saath cloud par bhejne ke liye **Since ISO** mein `2026-12-19T23:55:15.529Z` daal kar **Push Since Date** dabao (sirf ek baar!).
+  - Sign In ke baad **Sync Now** dabao. Pehli baar poora data folder-wise upload hota hai; ruk jaye to agli baar wahi se chalta hai.
 - **Tareeka B (Sabke APK mein built-in — Recommended):** Apna `apiKey` aur `projectId` `www/firebase-config.js` mein daalne ke baad rebuild karwa lo, taaki students ko kuch paste hi na karna pade! *(Password kabhi kisi ko mat dena aur kabhi repo mein mat daalna.)*
